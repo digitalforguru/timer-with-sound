@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Timer with Sound</title>
+</head>
+<body>
+  <h1 style="color: hotpink;">💅 Girly Timer</h1>
+  <p id="timer" style="font-size: 24px;">10</p>
+  <button onclick="startTimer()">Start Timer</button>
+
+  <audio id="alarmSound">
+    <source src="alarm.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    let countdown;
+    function startTimer() {
+      let timeLeft = 10;
+      document.getElementById('timer').textContent = timeLeft;
+
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timer').textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          document.getElementById('timer').textContent = "Time's up! 🎀";
+          document.getElementById('alarmSound').play();
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
